@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "average characteristic polynomial",
+      "id": "source-clause",
+      "lean_fragment": "((1 : ℂ) / (n : ℂ) ^ k) •\n            (∑ j : Fin k → Fin n, (dfKUMSelectedSum P j).charpoly) = dfKUMMu k n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0c4e25df83f7d1fa5dbcbdc5b9151e0ac6665a31",
+  "reading": {
+    "en": {
+      "contribution": "State the exact polynomial identity for every rank-one projective tuple.",
+      "credit": "Designolle and Farkas give an elementary specialization of the earlier formula of Marcus, Spielman and Srivastava.",
+      "motivation": "The rank-one bound uses the selected characteristic polynomials averaged uniformly over outcome strings.",
+      "statement": "Let $k,n\\geq2$. For $k$ rank-one projective measurements with $n$ outcomes on $\\mathbb C^n$, write $S_j=\\sum_x P_{j_x|x}$ for the selected sum. Then $$n^{-k}\\sum_{j\\in[n]^k}\\det(zI-S_j)=\\mu_{k,n}(z),\\qquad \\mu_{k,n}(z)=\\sum_{\\ell=0}^{\\min(k,n)}\\frac{(-1)^\\ell\\ell!}{n^\\ell}\\binom{k}{\\ell}\\binom{n}{\\ell}z^{n-\\ell}.$$",
+      "title": "Average characteristic polynomial for rank-one selected sums"
+    },
+    "zh": {
+      "contribution": "对每个秩一投影测量族陈述精确的多项式恒等式。",
+      "credit": "Designolle 与 Farkas 给出 Marcus、Spielman 与 Srivastava 早期公式的初等特化。",
+      "motivation": "秩一范数下界的论证对所有结果串对应的特征多项式取均匀平均。",
+      "statement": "取 $k,n\\geq2$。对于 $\\mathbb C^n$ 上 $k$ 个各有 $n$ 个结果的秩一投影测量，令 $S_j=\\sum_x P_{j_x|x}$ 为所选投影之和。则 $$n^{-k}\\sum_{j\\in[n]^k}\\det(zI-S_j)=\\mu_{k,n}(z),\\qquad \\mu_{k,n}(z)=\\sum_{\\ell=0}^{\\min(k,n)}\\frac{(-1)^\\ell\\ell!}{n^\\ell}\\binom{k}{\\ell}\\binom{n}{\\ell}z^{n-\\ell}.$$",
+      "title": "秩一所选投影和的平均特征多项式"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-075337-1943-RankOneSelectedSumCharacteristicPolynomialAverage",
+  "review_scope": {
+    "boundary_cases": "The statement includes two settings and two outcomes.",
+    "correspondence": {
+      "conclusion": "An exact average of characteristic polynomials, as an identity of polynomials.",
+      "correspondence": "Finite functions enumerate every outcome string. Each string receives the reciprocal of their number.",
+      "definitions": "Selected sums and the canonical polynomial use the original coefficient convention.",
+      "hypotheses": "At least two settings and outcomes, dimension equal to the number of outcomes, and projectivity with rank one.",
+      "reviewer": "site-review-E2TPmYgFxLAZ0Vxx_E4UGgym7nEDg5frnFRSVKcbxjs",
+      "scope": "All rank-one projective tuples, including repeated settings.",
+      "source_statement": "The opening paragraph recalls the average identity proved in Appendix D."
+    },
+    "dependencies": "Appendix D.1 proves the identity by averaging Gram determinant coefficients. This point does not depend on the arbitrary-rank conjecture.",
+    "domains": "Finite complex matrices and univariate polynomials.",
+    "nonvacuity": "Coordinate rank-one projectors give an allowed measurement at every permitted dimension.",
+    "preparer": "site-publication-0c4e25df83f7d1fa5dbcbdc5b9151e0ac6665a31",
+    "reviewer": "site-review-E2TPmYgFxLAZ0Vxx_E4UGgym7nEDg5frnFRSVKcbxjs",
+    "source_sha256": "6b9352c134468854e585c1ea81fbfd7d8679ae3a2d4ff5de342db8163797a88f",
+    "target_digest": "241105411587a75a992bc05136eef312d7cd66ed636aff1646e4db1db320211b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sébastien Designolle",
+      "Máté Farkas"
+    ],
+    "locator": "p. 7, Section V.A, opening paragraph, average characteristic polynomial",
+    "path": "README.md",
+    "prior_credit": "Designolle and Farkas give the elementary proof and credit the mixed characteristic polynomial formula of Marcus, Spielman and Srivastava.",
+    "revision": "0c4e25df83f7d1fa5dbcbdc5b9151e0ac6665a31",
+    "sha256": "6b9352c134468854e585c1ea81fbfd7d8679ae3a2d4ff5de342db8163797a88f"
+  },
+  "source_digest": "6b9352c134468854e585c1ea81fbfd7d8679ae3a2d4ff5de342db8163797a88f",
+  "sources": {
+    "README.md": {
+      "sha256": "6b9352c134468854e585c1ea81fbfd7d8679ae3a2d4ff5de342db8163797a88f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\nabbrev dfKUMMatrix (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\nabbrev dfKUMTuple (k n d : ℕ) := Fin k → Fin n → dfKUMMatrix d\n\ndef dfKUMPOVM {k n d : ℕ} (A : dfKUMTuple k n d) : Prop :=\n  (∀ x a, (A x a).PosSemidef) ∧\n    ∀ x, (∑ a : Fin n, A x a) = 1\n\ndef dfKUMPVM {k n d : ℕ} (P : dfKUMTuple k n d) : Prop :=\n  dfKUMPOVM P ∧\n    (∀ x a, P x a * P x a = P x a) ∧\n    (∀ x a b, a ≠ b → P x a * P x b = 0)\n\nnoncomputable def dfKUMCycleSum {k n d : ℕ} (A : dfKUMTuple k n d)\n    (j : Fin k → Fin n) (x : Fin k) : dfKUMMatrix d := by\n  classical\n  exact\n    ∑ order ∈ (Finset.univ : Finset (Fin (k - 1) ↪ Fin k)).filter\n      (fun order => ∀ i, order i ≠ x),\n      A x (j x) *\n        (List.ofFn (fun i : Fin (k - 1) => A (order i) (j (order i)))).prod *\n        A x (j x)\n\nnoncomputable def dfKUMAlgebraic {k n d : ℕ} (A : dfKUMTuple k n d) : Prop :=\n  dfKUMPOVM A ∧\n    ∀ (j : Fin k → Fin n) (x : Fin k),\n      dfKUMCycleSum A j x =\n        (((k - 1).factorial : ℂ) / (n : ℂ) ^ (k - 1)) • A x (j x)\n\nnoncomputable def dfKUMMu (k n : ℕ) : Polynomial ℂ :=\n  ∑ i ∈ Finset.range (min k n + 1),\n    Polynomial.C\n        ((-1 : ℂ) ^ i * (i.factorial : ℂ) * (k.choose i : ℂ) *\n          (n.choose i : ℂ) / (n : ℂ) ^ i) *\n      Polynomial.X ^ (n - i)\n\nnoncomputable def dfKUMSpectral {k n d : ℕ} (r : ℕ)\n    (P : dfKUMTuple k n d) : Prop :=\n  0 < r ∧ d = n * r ∧ dfKUMPVM P ∧\n    (∀ x a, (P x a).rank = r) ∧\n    ∀ j : Fin k → Fin n, (∑ x : Fin k, P x (j x)).charpoly = dfKUMMu k n ^ r\n\nnoncomputable def dfKUMSelectedSum {k n d : ℕ} (P : dfKUMTuple k n d)\n    (j : Fin k → Fin n) : dfKUMMatrix d :=\n  ∑ x : Fin k, P x (j x)\n\n/-- The uniform rank-one selected-sum characteristic polynomial identity. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 2 ≤ k → 2 ≤ n →\n    ∀ P : dfKUMTuple k n n, dfKUMPVM P →\n      (∀ x a, (P x a).rank = 1) →\n        ((1 : ℂ) / (n : ℂ) ^ k) •\n            (∑ j : Fin k → Fin n, (dfKUMSelectedSum P j).charpoly) = dfKUMMu k n\n",
+    "state": "preparing",
+    "target_digest": "241105411587a75a992bc05136eef312d7cd66ed636aff1646e4db1db320211b"
+  },
+  "target_id": "proposition"
+}
