@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261225-075337-1943-RankOneSelectedSumCharacteristicPolynomialAverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "241105411587a75a992bc05136eef312d7cd66ed636aff1646e4db1db320211b",
+      "source": {
+        "revision": "0c4e25df83f7d1fa5dbcbdc5b9151e0ac6665a31",
+        "path": "README.md",
+        "sha256": "6b9352c134468854e585c1ea81fbfd7d8679ae3a2d4ff5de342db8163797a88f",
+        "authors": [
+          "Sébastien Designolle",
+          "Máté Farkas"
+        ],
+        "locator": "p. 7, Section V.A, opening paragraph, average characteristic polynomial",
+        "prior_credit": "Designolle and Farkas give the elementary proof and credit the mixed characteristic polynomial formula of Marcus, Spielman and Srivastava."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k,n\\geq2$. For $k$ rank-one projective measurements with $n$ outcomes on $\\mathbb C^n$, write $S_j=\\sum_x P_{j_x|x}$ for the selected sum. Then $$n^{-k}\\sum_{j\\in[n]^k}\\det(zI-S_j)=\\mu_{k,n}(z),\\qquad \\mu_{k,n}(z)=\\sum_{\\ell=0}^{\\min(k,n)}\\frac{(-1)^\\ell\\ell!}{n^\\ell}\\binom{k}{\\ell}\\binom{n}{\\ell}z^{n-\\ell}.$$",
+          "title": "Average characteristic polynomial for rank-one selected sums",
+          "value": "Formalize the exact determinant average underlying the rank-one norm bound."
+        },
+        "zh": {
+          "statement": "取 $k,n\\geq2$。对于 $\\mathbb C^n$ 上 $k$ 个各有 $n$ 个结果的秩一投影测量，令 $S_j=\\sum_x P_{j_x|x}$ 为所选投影之和。则 $$n^{-k}\\sum_{j\\in[n]^k}\\det(zI-S_j)=\\mu_{k,n}(z),\\qquad \\mu_{k,n}(z)=\\sum_{\\ell=0}^{\\min(k,n)}\\frac{(-1)^\\ell\\ell!}{n^\\ell}\\binom{k}{\\ell}\\binom{n}{\\ell}z^{n-\\ell}.$$",
+          "title": "秩一所选投影和的平均特征多项式",
+          "value": "形式化秩一范数下界论证所用的精确行列式平均恒等式。"
+        }
+      }
+    }
+  }
 }
