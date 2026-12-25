@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k=n=2, taking the same coordinate basis at both settings gives the polynomials z(z-2) and (z-1)^2 twice each. The average is z squared minus 2z plus 1/2, as in Eq. (D4). The truncation at the smaller of k and n keeps each exponent natural.",
+      "clause": "source-clause",
+      "conclusion": "The polynomial equality compares the scalar-weighted sum of the matrix characteristic polynomials with the polynomial whose coefficient at degree n minus l is the signed product of l factorial and the two binomial counts divided by n to the l. This is Eq. (D4).",
+      "definitions": "The PVM predicate combines complex positive semidefinite effects and their sum-to-identity condition with idempotency and pairwise zero products within each setting. The selected sum adds a single projection at each setting.",
+      "dependencies": "Appendix D.1 expands principal Gram minors in (D1), takes the conditional average of the next squared orthogonal component in (D2), and sums the resulting minors in (D3) and (D4). The identical identity follows from the cited mixed characteristic polynomial theorem using each covariance matrix equal to I/n.",
+      "hypotheses": "The guards require at least two settings and two outcomes. Every effect has rank one. A complete PVM with n rank-one mutually orthogonal effects has dimension n, so the matrix size in Lean is the dimension in Appendix D.1.",
+      "nonvacuity": "For each n at least two, the coordinate rank-one projections form a PVM. Repeating this PVM at all settings gives a tuple in the quantified domain for every allowed k and n.",
+      "quantifiers": "The two natural parameters count settings and outcomes, and the final universal binder runs over all projective tuples with complex matrix size equal to the number of outcomes. The sum ranges over all functions selecting one label at every setting.",
+      "scope_and_credit": "The closing identity of the opening paragraph of Section V.A is proved in this fixed edition by the paper's two authors in Appendix D.1, with an older general antecedent due to Marcus, Spielman and Srivastava at Theorem 4.1. The primary and written-proof references point to those separate source passages.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a338e0554fe988e3bb129628ff116436a368d7798afae58b3bb6b3fa38c5d58",
+  "repository": "lean4human/L4H-20261225-075337-1943-RankOneSelectedSumCharacteristicPolynomialAverage",
+  "reviewer_operation": "site-review-E2TPmYgFxLAZ0Vxx_E4UGgym7nEDg5frnFRSVKcbxjs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The single clause checks all binders of the source polynomial identity, the complete projective and rank-one hypotheses, every coefficient and the sum over all outcome functions. It connects the opening sentence in Section V.A with the written proof in Appendix D.1 and the older general identity.",
+  "source_digest": "6b9352c134468854e585c1ea81fbfd7d8679ae3a2d4ff5de342db8163797a88f",
+  "target_id": "proposition"
+}
