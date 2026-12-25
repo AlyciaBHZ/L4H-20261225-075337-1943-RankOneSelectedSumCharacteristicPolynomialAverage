@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "241105411587a75a992bc05136eef312d7cd66ed636aff1646e4db1db320211b",
-      "source": {
-        "revision": "0c4e25df83f7d1fa5dbcbdc5b9151e0ac6665a31",
-        "path": "README.md",
-        "sha256": "6b9352c134468854e585c1ea81fbfd7d8679ae3a2d4ff5de342db8163797a88f",
-        "authors": [
-          "Sébastien Designolle",
-          "Máté Farkas"
-        ],
-        "locator": "p. 7, Section V.A, opening paragraph, average characteristic polynomial",
-        "prior_credit": "Designolle and Farkas give the elementary proof and credit the mixed characteristic polynomial formula of Marcus, Spielman and Srivastava."
-      },
       "reading": {
         "en": {
           "statement": "Let $k,n\\geq2$. For $k$ rank-one projective measurements with $n$ outcomes on $\\mathbb C^n$, write $S_j=\\sum_x P_{j_x|x}$ for the selected sum. Then $$n^{-k}\\sum_{j\\in[n]^k}\\det(zI-S_j)=\\mu_{k,n}(z),\\qquad \\mu_{k,n}(z)=\\sum_{\\ell=0}^{\\min(k,n)}\\frac{(-1)^\\ell\\ell!}{n^\\ell}\\binom{k}{\\ell}\\binom{n}{\\ell}z^{n-\\ell}.$$",
@@ -36,7 +23,44 @@
           "title": "秩一所选投影和的平均特征多项式",
           "value": "形式化秩一范数下界论证所用的精确行列式平均恒等式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The statement includes two settings and two outcomes.",
+        "correspondence": {
+          "conclusion": "An exact average of characteristic polynomials, as an identity of polynomials.",
+          "correspondence": "Finite functions enumerate every outcome string. Each string receives the reciprocal of their number.",
+          "definitions": "Selected sums and the canonical polynomial use the original coefficient convention.",
+          "hypotheses": "At least two settings and outcomes, dimension equal to the number of outcomes, and projectivity with rank one.",
+          "reviewer": "site-review-E2TPmYgFxLAZ0Vxx_E4UGgym7nEDg5frnFRSVKcbxjs",
+          "scope": "All rank-one projective tuples, including repeated settings.",
+          "source_statement": "The opening paragraph recalls the average identity proved in Appendix D."
+        },
+        "dependencies": "Appendix D.1 proves the identity by averaging Gram determinant coefficients. This point does not depend on the arbitrary-rank conjecture.",
+        "domains": "Finite complex matrices and univariate polynomials.",
+        "evidence": {
+          "audit_sha256": "3203c9bee6605271ff9f1d4f47144e4c4908963d07d703a73251cffb2e2151b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4a338e0554fe988e3bb129628ff116436a368d7798afae58b3bb6b3fa38c5d58"
+        },
+        "nonvacuity": "Coordinate rank-one projectors give an allowed measurement at every permitted dimension.",
+        "preparer": "site-publication-0c4e25df83f7d1fa5dbcbdc5b9151e0ac6665a31",
+        "reviewer": "site-review-E2TPmYgFxLAZ0Vxx_E4UGgym7nEDg5frnFRSVKcbxjs",
+        "source_sha256": "6b9352c134468854e585c1ea81fbfd7d8679ae3a2d4ff5de342db8163797a88f",
+        "target_digest": "241105411587a75a992bc05136eef312d7cd66ed636aff1646e4db1db320211b"
+      },
+      "source": {
+        "authors": [
+          "Sébastien Designolle",
+          "Máté Farkas"
+        ],
+        "locator": "p. 7, Section V.A, opening paragraph, average characteristic polynomial",
+        "path": "README.md",
+        "prior_credit": "Designolle and Farkas give the elementary proof and credit the mixed characteristic polynomial formula of Marcus, Spielman and Srivastava.",
+        "revision": "0c4e25df83f7d1fa5dbcbdc5b9151e0ac6665a31",
+        "sha256": "6b9352c134468854e585c1ea81fbfd7d8679ae3a2d4ff5de342db8163797a88f"
+      },
+      "state": "ready",
+      "target_digest": "241105411587a75a992bc05136eef312d7cd66ed636aff1646e4db1db320211b"
     }
   }
 }
